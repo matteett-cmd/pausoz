@@ -481,7 +481,7 @@ function home(){
  $('next').textContent=D>=8?'Ripassa '+Math.min(15,D)+' elementi':'Continua: '+l.t;$('next').onclick=()=>begin(D>=8?'rev':l.id);
  const card=l=>`<button class="l" data-l="${l.id}"><span class="ring" style="--p:${pct(l)}"><i>${pct(l)}%</i></span><span><strong>${l.t}</strong><small>${l.d}</small></span></button>`;$('grid3').innerHTML=VT5.map(t=>{const p=Math.round(t.w.reduce((s,w)=>s+Math.min(3,P.i[wid(w)]?.b||0),0)/t.w.length/3*100);return`<button class="l" data-l="voc:${t.id}"><span class="ring" style="--p:${p}"><i>${p}%</i></span><span><strong>${t.eu}</strong><small>${X(...V5D[t.id])}</small></span></button>`}).join('');$('grid2').innerHTML=L.filter(l=>l.n).map(card).join('');$('grid').innerHTML=L.filter(l=>!l.n).map(card).join('')+(D?`<button class="l" data-l="rev"><span class="ring" style="--p:100"><i>${D}</i></span><span><strong>Errepasoa</strong><small>Ripassa ciò che è in scadenza</small></span></button>`:'');
  {const n=doneL().length;$('ms').textContent=n?X(`Ripassa tutto quello fatto finora: ${n} ${n==1?'lezione':'lezioni'}`,`Repasa todo lo hecho hasta ahora: ${n} ${n==1?'lección':'lecciones'}`):X('Mescola le lezioni fatte. Comincia dalla prima','Mezcla las lecciones hechas. Empieza por la primera')}
- if($('shp').onclick)$('shp').innerHTML=shBtn('p');$('xun').innerHTML=X('Correttore ortografico: ','Corrector ortográfico: ')+'<a href="https://xuxen.eus" target="_blank" rel="noopener">Xuxen</a>, IXA (UPV/EHU), Elhuyar, GPL-2 (<a href="https://www.npmjs.com/package/dictionary-eu" target="_blank" rel="noopener">dictionary-eu</a>).';$('by').textContent=X('Fatto con amore da matteett','Hecho con amor por matteett');voc();if($('rp').onclick)repList();if($('pd').onclick)weakUI();if($('of').onclick)offUI();if($('orb').isConnected&&typeof orUI=='function')orUI();
+ if($('shp').onclick)$('shp').innerHTML=shBtn('p');$('xun').innerHTML=X('Correttore ortografico: ','Corrector ortográfico: ')+'<a href="https://xuxen.eus" target="_blank" rel="noopener">Xuxen</a>, IXA (UPV/EHU), Elhuyar, GPL-2 (<a href="https://www.npmjs.com/package/dictionary-eu" target="_blank" rel="noopener">dictionary-eu</a>).';$('by').textContent=X('Fatto con amore da matteett','Hecho con amor por matteett');gcNote();voc();if($('rp').onclick)repList();if($('pd').onclick)weakUI();if($('of').onclick)offUI();if($('orb').isConnected&&typeof orUI=='function')orUI();
  const all=L.reduce((s,l)=>s+pct(l),0)/L.length;$('boat').setAttribute('transform',`translate(${190+all*2.4} 300)`);
 }
 $('tr').onclick=$('grid3').onclick=$('grid2').onclick=$('grid').onclick=e=>{const b=e.target.closest('[data-l]');if(b)b.dataset.l=='ex'?xopen():b.dataset.l=='pd'?(document.querySelector('nav [data-v=rec]').click(),toTop()):begin(b.dataset.l=='mix'&&!doneL().length?L[0].id:b.dataset.l)};
@@ -1090,7 +1090,10 @@ function openHelp(k){const i=k.slice(1),D=$('hd');if(!done&&cur)cur.hp=1;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;e.stopPropagation();openHelp(b.dataset.hp)},true);
 
 const pick=(a,n)=>sh(a).sort((p,q)=>box(p)-box(q)).slice(0,n);
-function begin(id){let q,l=L.find(l=>l.id==id);
+const GCON=/\.github\.io$/.test(location.hostname);
+function gcEv(id){if(!GCON)return;try{const N={mix:'Denetarik',iru:'Irudiak',elk:'Elkarrizketak',entz:'Entzuketa',irak:'Irakurketa',wr:'Idazketa',erro:'Erronka',ex:'Azterketa'},[a,b]=String(id).split(':'),l=L.find(l=>l.id==a),t=a=='voc'&&VT.find(t=>t.id==b),n=N[a]?N[a]+(b?' '+b:''):l?'Lezione '+l.t:t?'Tema '+t.eu:'Altro';window.goatcounter?.count?.({path:n,title:n,event:true})}catch{}}
+function gcNote(){if(!GCON)return;let p=$('gcn');if(!p){p=document.createElement('p');p.id='gcn';p.style.cssText='text-align:center;font-size:14px;color:var(--soft);margin:6px 0 0';$('by').after(p)}p.innerHTML=X('Le visite si contano in modo anonimo e senza cookie, con','Las visitas se cuentan de forma anónima y sin cookies, con')+' <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a>.'}
+function begin(id){gcEv(id);let q,l=L.find(l=>l.id==id);
  if(l){const by=k=>l.items.filter(o=>o.k==k);
   q=[...pick(by('v'),4).map(make),{t:'ma',p:sh(l.v).slice(0,5)},look(l),...sh([...[...pick(by('s'),3),...pick(by('c'),3)].map(make),...(LG[id]||[]).map(fg)])];
   if(l.n){const nv=pick(by('v'),5),ns=pick(by('s'),3),nu=[...nv,...ns].filter(o=>!P.i[o.id]);q=[...nu.map(o=>({t:'nw',id:o.id,x:o.x.slice(0,2)})),...sh(nv.map(make)),{t:'ma',p:nv.map(o=>o.x)},...sh([...ns,...pick(by('c'),3)].map(make)),...(LG[id]||[]).map(fg),...dlg(l),look(l)]}
@@ -2159,6 +2162,8 @@ function lokai(){const[q,a,o,it,es]=one(LKK),C=s=>q[0]=='_'?cap(s):s;return{id:n
 const HEAR={};for(const id in VTH)HEAR[id]=Object.defineProperty(()=>{const E=VTH[id].flatMap(s=>s.e),e=one(E),O=sh([...new Map(E.filter(x=>x!=e&&x[1]!=e[1]&&x[2]!=e[2]).map(x=>[x[1],x])).values()]).slice(0,2);return{id:nid('hr'),t:'mc',aud:e[0],lab:X('Ascolta: che cosa vuol dire?','Escucha: ¿qué significa?'),q:'',a:X(e[1],e[2]),o:sh([e,...O]).map(x=>X(x[1],x[2])),why:e[0],hl:['v'+id]}},'name',{value:'hr_'+id});
 const VXG={fi:[norda,konFi,norda,ados],iz:[konIz,dadago,konIz,lokai],al:[dadago,dadago,lokai],ad:[konAd,ados,konAd,ados],lo:[lokai,lokai,lokai,lokai,lokai,lokai]},NPIC=new Set(['fi','iz','lo']);
 const vxt=(t,q)=>{const G=(VXG[t.id]||[]).map(f=>fg(f)),h=[fg(HEAR[t.id]),fg(HEAR[t.id])];if(t.id=='lo'){const n=q.filter(e=>e.t=='nw');return[...n,...sh([...G,...h]),...q.filter(e=>e.t=='ma'),...q.filter(e=>e.t=='ty').slice(-3)]}const k=q.findIndex(e=>e.t!='nw');G.concat(h).forEach((e,i)=>q.splice(Math.min(q.length,k+2+i*2),0,e));return NPIC.has(t.id)?q.filter(e=>e.t!='me'):q};
+// ---------- conteggio anonimo delle visite (GoatCounter), solo sul sito pubblico ----------
+if(GCON){const k=document.createElement('script');k.async=true;k.dataset.goatcounter='https://pausoz.goatcounter.com/count';k.src='https://gc.zgo.at/count.js';document.body.append(k)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 // file scaricato: il browser può non conservare nulla, quindi si offre una copia dell’app con i progressi dentro
 const hasSt=(()=>{try{localStorage.setItem('pausoz-t','1');const k=localStorage.getItem('pausoz-t')=='1';localStorage.removeItem('pausoz-t');return k}catch{return false}})();
@@ -2181,7 +2186,7 @@ const PN={l:['Entzumena','Ascolto','Comprensión oral'],r:['Irakurmena','Lettura
 const pages=k=>k=='all'?['l0','l1','r0','r1','w0','w1','s','fin']:k=='s'?['s','fin']:[k+'0',k+'1','fin'],xmin={all:105,l:20,r:35,w:50,s:0};
 const wc=t=>(t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]).length,mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const xq=(p,k)=>EX[XS.m][p][k].q,xscore=p=>[0,1].reduce((n,k)=>n+xq(p,k).filter((q,i)=>XS.a[p+k+i]===q[2]).length,0);
-function xopen(){XS=xload();$('home').inert=true;$('xam').hidden=false;XS?xshow():xhome()}
+function xopen(){gcEv('ex');XS=xload();$('home').inert=true;$('xam').hidden=false;XS?xshow():xhome()}
 function xclose(){xstop();clearInterval(xT);$('xam').hidden=true;$('home').inert=false;home()}
 const xstop=()=>{xPl=null;hush();V0.el.onended=null};
 function xhome(){clearInterval(xT);$('xt').textContent='';const E=$('xb'),last=(P.e||[]).slice(-4).reverse();
